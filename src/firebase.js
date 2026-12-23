@@ -86,16 +86,20 @@ export async function listResumes(uid) {
   return items;
 }
 
-export async function createResume(uid, nome) {
+export async function createResume(uid, nome, base = null) {
+  // "base" é opcional: se vier, o novo currículo nasce como cópia dele
+  // (mesmos dados e mesmo modelo), pra pessoa só ajustar o que quiser.
   const now = new Date().toISOString();
+  const data = base?.data ?? null;
+  const template = base?.template || "moderno";
   if (!isFirebaseConfigured) {
-    const item = { id: `demo-${Date.now()}`, nome, data: null, template: "moderno", criadoEm: now, atualizadoEm: now };
+    const item = { id: `demo-${Date.now()}`, nome, data, template, criadoEm: now, atualizadoEm: now };
     writeDemoList([item, ...readDemoList()]);
     return item;
   }
   const itemsRef = collection(db, "curriculos", uid, "itens");
   const newRef = doc(itemsRef);
-  const payload = { nome, data: null, template: "moderno", criadoEm: now, atualizadoEm: now };
+  const payload = { nome, data, template, criadoEm: now, atualizadoEm: now };
   await setDoc(newRef, payload);
   return { id: newRef.id, ...payload };
 }

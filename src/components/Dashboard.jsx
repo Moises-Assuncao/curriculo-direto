@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FileText, Plus, Trash2, Pencil, LogOut, Loader2 } from "lucide-react";
+import { FileText, Plus, Trash2, Pencil, Copy, LogOut, Loader2 } from "lucide-react";
 import { listResumes, createResume, deleteResumeItem, renameResumeItem, signOutUser } from "../firebase";
 
 function fmtDate(iso) {
@@ -41,6 +41,13 @@ export default function Dashboard({ user, onOpen }) {
     const nome = window.prompt("Novo nome pra esse currículo:", item.nome);
     if (nome === null || !nome.trim()) return;
     await renameResumeItem(user.uid, item.id, nome.trim());
+    refresh();
+  };
+
+  const handleDuplicate = async (item) => {
+    const nome = window.prompt("Nome da cópia:", `${item.nome} (cópia)`);
+    if (nome === null) return;
+    await createResume(user.uid, nome.trim() || `${item.nome} (cópia)`, { data: item.data, template: item.template });
     refresh();
   };
 
@@ -124,6 +131,12 @@ export default function Dashboard({ user, onOpen }) {
                     className="text-xs text-[#6B7268] hover:text-[#1F6F5C] flex items-center gap-1"
                   >
                     <Pencil size={12} /> Renomear
+                  </button>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); handleDuplicate(item); }}
+                    className="text-xs text-[#6B7268] hover:text-[#1F6F5C] flex items-center gap-1"
+                  >
+                    <Copy size={12} /> Duplicar
                   </button>
                   <button
                     onClick={(e) => { e.stopPropagation(); handleDelete(item); }}
