@@ -2,60 +2,58 @@
 
 ## Descrição
 
-Site pra criar currículos com layouts prontos pra passar por sistemas de ATS. A pessoa preenche
-suas informações, escolhe um modelo, personaliza cor e ordem das seções, e baixa o currículo em
-PDF. Login com conta Google, com o currículo salvo automaticamente na nuvem.
+Site gratuito pra criar currículos prontos pra sistemas de ATS. A pessoa escolhe um modelo, preenche
+os dados vendo o currículo mudar na hora e baixa um PDF com texto selecionável, igual ao que viu na tela.
 
 ## Objetivo
 
-Projeto pessoal pra colocar em prática o que venho aprendendo no curso de Análise e
-Desenvolvimento de Sistemas, construindo uma aplicação completa do zero — front-end, autenticação
-e banco de dados. Também nasceu de um problema real: currículos barrados pelos filtros automáticos
-das empresas antes mesmo de chegar a um recrutador. Por isso o site é gratuito pra qualquer pessoa
-usar.
+Projeto pessoal pra colocar em prática o que venho aprendendo em Análise e Desenvolvimento de Sistemas,
+e pra ajudar quem trava no filtro automático das empresas antes de chegar a um recrutador. É gratuito
+pra qualquer pessoa, sem plano pago.
 
 ## Tecnologias utilizadas
 
-- React
-- Vite
-- Tailwind CSS
+- TypeScript
+- React 19 + Vite + React Router
+- Tailwind CSS 4
+- @react-pdf/renderer (gera o PDF, o mesmo documento serve pra tela e pra download)
+- pdf.js (desenha a pré-visualização)
 - Firebase (Authentication + Firestore)
-- Lucide Icons
-- Vercel
+- Radix UI, Motion, React Hook Form, Zod, dnd-kit
+- Vitest + Testing Library
+- Vercel (hospedagem)
 
-## Funcionalidades
+## Status
 
-- Login com conta Google
-- Currículo salvo automaticamente na nuvem, vinculado à conta de cada usuário
-- 6 modelos de currículo (Clássico, Moderno, Compacto, Perfil, Executivo, Criativo)
-- Cor de destaque personalizável
-- Upload de foto (nos modelos que suportam)
-- Reordenar seções do currículo arrastando
-- Pré-visualização de exemplo, mostrada até a pessoa começar a preencher
-- Campo de CNH opcional, com categoria
-- Nome do arquivo PDF personalizável
-- Download em PDF direto do navegador
-- Layout 100% responsivo (desktop e celular)
+Reescrita em marcos. Pronto até agora: nova identidade, login (Google e e-mail), vários currículos com
+migração automática do site antigo, galeria de modelos, motor de PDF com 3 modelos e download.
+Próximos: editor completo de conteúdo, aba Personalizar, mais modelos, versão de celular nova,
+importar PDF/DOCX e link compartilhável.
 
 ## Estrutura do projeto
 
 ```
-curriculo-direto/
-│
-├── index.html
-├── package.json
-├── src/
-│   ├── App.jsx
-│   ├── firebase.js
-│   ├── index.css
-│   └── components/
-│       ├── Home.jsx
-│       ├── Login.jsx
-│       └── ResumeBuilder.jsx
-├── public/
-│   └── foto-criador.jpg
-└── firestore.rules
+src/
+├── domain/      modelo de dados (currículo, seções, campos), padrões, migração do formato antigo
+├── data/        acesso ao banco e login (Firebase isolado atrás de uma interface)
+├── pdf/         motor de PDF e os modelos
+├── pages/       telas (Home, Login, Meus currículos, Galeria, Editor)
+├── components/  peças de interface reutilizáveis
+├── i18n/        todos os textos do site, separados do código
+└── lib/         utilitários
 ```
+
+## Como rodar
+
+```bash
+npm install
+cp .env.example .env     # preencha com as chaves do Firebase
+npm run dev
+npm test                 # testes automáticos
+```
+
+Sem as chaves do Firebase o site roda em modo de teste local (dados só no navegador).
+Detalhes de manutenção, migração e troca de provedor: [MANUTENCAO.md](MANUTENCAO.md).
 
 ## Autor
 

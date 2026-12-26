@@ -1,75 +1,67 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Identidade visual: verde da logo do Currículo Direto.
+   Espaçamentos em múltiplos de 4 px (escala padrão do Tailwind). */
+@theme {
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-* {
-  font-family: 'Inter', sans-serif;
-}
+  --color-bg: #f4f6f3;
+  --color-sidebar: #e8ede7;
+  --color-card: #ffffff;
+  --color-ink: #12181f;
+  --color-muted: #5b6560;
+  --color-line: #dde3dc;
 
-@keyframes growWidth {
-  from { width: 0%; }
-  to { width: 100%; }
-}
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-grow {
-  animation: growWidth 0.7s ease forwards;
-  animation-fill-mode: both;
-}
-.animate-fade-in {
-  animation: fadeSlideUp 0.5s ease forwards;
-  animation-fill-mode: both;
-}
+  --color-brand-50: #eaf4ef;
+  --color-brand-100: #d2e8dd;
+  --color-brand-500: #0f8560;
+  --color-brand-600: #0b7554;
+  --color-brand-700: #095f46;
+  --color-brand-900: #0b3d3a;
 
-@page {
-  size: A4;
-  margin: 10mm;
+  --color-danger: #d92d20;
+
+  --radius-field: 8px;
+  --radius-card: 12px;
+  --radius-modal: 16px;
+
+  --shadow-soft: 0 1px 2px rgb(18 24 31 / 0.04), 0 8px 24px -12px rgb(18 24 31 / 0.14);
 }
 
-* {
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
+@layer base {
+  html { color-scheme: light; }
+  body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  /* Foco visível em tudo (WCAG 2.2 AA) */
+  :focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+  button, [role="button"], a, input, select, textarea { touch-action: manipulation; }
 }
 
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #print-area,
-  #print-area * {
-    visibility: visible;
-  }
-  #print-area {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    box-shadow: none !important;
-  }
-  #no-print {
-    display: none !important;
-  }
-  /* O Chrome renderiza a impressão usando a largura da página (menor que
-     1024px), então a classe "hidden lg:block" (usada pra alternar entre
-     Editar/Visualizar no celular) escondia o currículo na hora de imprimir.
-     Isso força a coluna de visualização a aparecer sempre na impressão. */
-  #preview-col {
-    display: block !important;
-  }
-  /* O altura mínima e o espaçamento maior serviam só pra dar um "efeito de
-     página" na pré-visualização em tela. Na impressão eles somavam espaço
-     extra que, combinado com margens padrão diferentes entre navegadores
-     (ex: Safari no iPhone x Chrome no notebook), fazia o conteúdo estourar
-     pra uma segunda página só em alguns dispositivos. Removendo isso na
-     impressão, o resultado fica igual em qualquer aparelho. */
-  #print-area * {
-    min-height: 0 !important;
-  }
-  .resume-sheet-main {
-    padding: 24px 28px !important;
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #095f46 0%, #0f8560 100%);
+}
+
+/* Respeita a opção "reduzir movimento" do sistema */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
+
+@keyframes skeleton { 0% { opacity: 1 } 50% { opacity: 0.5 } 100% { opacity: 1 } }
+.skeleton { background: var(--color-line); border-radius: var(--radius-field); animation: skeleton 1.4s ease-in-out infinite; }
+
+/* Animações de diálogos e menus (Radix expõe data-state) */
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fade-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes pop-in { from { opacity: 0; transform: translate(-50%, -48%) scale(0.97) } to { opacity: 1; transform: translate(-50%, -50%) scale(1) } }
+@keyframes slide-in-left { from { transform: translateX(-100%) } to { transform: translateX(0) } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px) scale(0.98) } to { opacity: 1; transform: none } }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px) } to { opacity: 1; transform: translate(-50%, 0) } }
+.overlay[data-state="open"] { animation: fade-in 0.18s ease-out; }
+.overlay[data-state="closed"] { animation: fade-out 0.14s ease-in; }
+.modal[data-state="open"] { animation: pop-in 0.2s ease-out; }
+.drawer[data-state="open"] { animation: slide-in-left 0.22s ease-out; }
+.menu[data-state="open"] { animation: menu-in 0.14s ease-out; }

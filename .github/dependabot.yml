@@ -1,0 +1,10 @@
+# Abre pull requests automáticos quando houver atualização de bibliotecas.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
